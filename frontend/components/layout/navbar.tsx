@@ -75,7 +75,7 @@ export const Navbar = () => {
           size={24} 
           className="bg-gradient-to-tr border-secondary from-primary via-primary/70 to-primary rounded-lg w-9 h-9 mr-2 border text-white p-1.5 box-content" 
         />
-        Soullar
+        LumenRaise
       </Link>
       {/* <!-- Mobile --> */}
       <div className="flex items-center lg:hidden">
@@ -99,7 +99,7 @@ export const Navbar = () => {
                       size={24} 
                       className="bg-gradient-to-tr border-secondary from-primary via-primary/70 to-primary rounded-lg w-9 h-9 mr-2 border text-white p-1.5 box-content" 
                     />
-                    Soullar
+                    LumenRaise
                   </Link>
                 </SheetTitle>
               </SheetHeader>

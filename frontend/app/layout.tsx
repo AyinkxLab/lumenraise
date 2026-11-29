@@ -7,8 +7,9 @@ import { ThemeProvider } from "@/components/layout/theme-provider";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Soullar",
-  description: "Landing page of Soullar",
+  title: "LumenRaise",
+  description:
+    "Decentralized crowdfunding platform built on Stellar (XLM) blockchain",
 };
 
 export default function RootLayout({
