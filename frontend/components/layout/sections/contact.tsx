@@ -5,7 +5,6 @@ import {
   CardFooter,
   CardHeader,
 } from "@/components/ui/card";
-import { Building2, Clock, Mail, Phone } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -36,6 +35,8 @@ const formSchema = z.object({
   message: z.string(),
 });
 
+const ISSUE_NEW_URL = "https://github.com/AyinkxLab/lumenraise/issues/new";
+
 export const ContactSection = () => {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -50,11 +51,10 @@ export const ContactSection = () => {
 
   function onSubmit(values: z.infer<typeof formSchema>) {
     const { firstName, lastName, email, subject, message } = values;
-    console.log(values);
+    const body = `From: ${firstName} ${lastName} (${email})\n\n${message}`;
 
-    const mailToLink = `mailto:leomirandadev@gmail.com?subject=${subject}&body=Hello I am ${firstName} ${lastName}, my Email is ${email}. %0D%0A${message}`;
-
-    window.location.href = mailToLink;
+    // Prefill a GitHub issue; every value is encoded so the URL cannot carry markup.
+    window.location.href = `${ISSUE_NEW_URL}?title=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
 
   return (
@@ -75,42 +75,23 @@ export const ContactSection = () => {
 
           <div className="flex flex-col gap-4">
             <div>
-              <div className="flex gap-2 mb-1">
-                <Building2 />
-                <div className="font-bold">Find us</div>
-              </div>
-
-              <div>742 Evergreen Terrace, Springfield, IL 62704</div>
+              <div className="font-bold mb-1">Issues and feature requests</div>
+              <a
+                className="underline"
+                href="https://github.com/AyinkxLab/lumenraise/issues"
+              >
+                github.com/AyinkxLab/lumenraise/issues
+              </a>
             </div>
 
             <div>
-              <div className="flex gap-2 mb-1">
-                <Phone />
-                <div className="font-bold">Call us</div>
-              </div>
-
-              <div>+1 (619) 123-4567</div>
-            </div>
-
-            <div>
-              <div className="flex gap-2 mb-1">
-                <Mail />
-                <div className="font-bold">Mail US</div>
-              </div>
-
-              <div>leomirandadev@gmail.com</div>
-            </div>
-
-            <div>
-              <div className="flex gap-2">
-                <Clock />
-                <div className="font-bold">Visit us</div>
-              </div>
-
-              <div>
-                <div>Monday - Friday</div>
-                <div>8AM - 4PM</div>
-              </div>
+              <div className="font-bold mb-1">Source code</div>
+              <a
+                className="underline"
+                href="https://github.com/AyinkxLab/lumenraise"
+              >
+                github.com/AyinkxLab/lumenraise
+              </a>
             </div>
           </div>
         </div>
