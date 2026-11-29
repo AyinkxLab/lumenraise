@@ -118,7 +118,7 @@ export const TestimonialSection = () => {
                     <Avatar>
                       <AvatarImage
                         src="https://avatars.githubusercontent.com/u/75042455?v=4"
-                        alt="radix"
+                        alt=""
                       />
                       <AvatarFallback>SV</AvatarFallback>
                     </Avatar>
