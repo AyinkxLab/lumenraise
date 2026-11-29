@@ -24,7 +24,7 @@ export const FooterSection = () => {
             <Link href="/" className="flex font-bold items-center">
               <HeartHandshake className="w-9 h-9 mr-2 bg-gradient-to-tr from-primary via-primary/70 to-primary rounded-lg border border-secondary" />
 
-              <h3 className="text-2xl">Soullar</h3>
+              <h3 className="text-2xl">LumenRaise</h3>
             </Link>
           </div>
 
