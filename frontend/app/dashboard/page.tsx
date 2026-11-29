@@ -579,7 +579,7 @@ export default function Dashboard() {
               <CardTitle className={`text-2xl font-semibold flex items-center ${TEXT_GRADIENT_CLASSES}`}>
                 <CheckCircle className="h-6 w-6 mr-3" /> Contribute to Project
               </CardTitle>
-              <Button variant="ghost" size="icon" onClick={closeContributeModal} className="text-muted-foreground hover:text-foreground">
+              <Button variant="ghost" size="icon" onClick={closeContributeModal} aria-label="Close contribution dialog" className="text-muted-foreground hover:text-foreground">
                 <XCircle className="h-7 w-7" />
               </Button>
             </CardHeader>
@@ -662,7 +662,7 @@ export default function Dashboard() {
                 <p className={`font-semibold text-sm text-foreground`}>{title}</p>
                 <div className={`text-sm mt-0.5 [&_a]:underline [&_a:hover]:text-pink-400`}>{msg.message}</div>
               </div>
-              <Button variant="ghost" size="icon" onClick={() => setStatusMessages(prev => prev.filter(m => m.id !== msg.id))} className="ml-auto -mr-1 -mt-1 h-8 w-8 text-muted-foreground hover:bg-white/5 rounded-full">
+              <Button variant="ghost" size="icon" onClick={() => setStatusMessages(prev => prev.filter(m => m.id !== msg.id))} aria-label="Dismiss notification" className="ml-auto -mr-1 -mt-1 h-8 w-8 text-muted-foreground hover:bg-white/5 rounded-full">
                 <XCircle className="h-5 w-5" />
               </Button>
           </div>
