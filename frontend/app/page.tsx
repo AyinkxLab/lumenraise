@@ -9,13 +9,14 @@ import { ServicesSection } from "@/components/layout/sections/services";
 import { SponsorsSection } from "@/components/layout/sections/sponsors";
 import { TeamSection } from "@/components/layout/sections/team";
 import { TestimonialSection } from "@/components/layout/sections/testimonial";
+import { SITE_REPOSITORY_URL } from "@/lib/site";
 
 export const metadata = {
   title: "LumenRaise",
   description: "Decentralized crowdfunding platform built on Stellar (XLM) blockchain",
   openGraph: {
     type: "website",
-    url: "https://github.com/Ayinkx/lumenraise.git",
+    url: SITE_REPOSITORY_URL,
     title: "LumenRaise - Decentralized Platform",
     description: "Create and fund innovative projects using Stellar blockchain",
     images: [
@@ -29,7 +30,7 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    site: "https://github.com/Ayinkx/lumenraise.git",
+    site: SITE_REPOSITORY_URL,
     title: "LumenRaise - Decentralized Platform",
     description: "Create and fund innovative projects using Stellar blockchain",
     images: [
