@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { useTheme } from "next-themes";
 import Image from "next/image";
 import Link from "next/link";
+import { SITE_REPOSITORY_URL } from "@/lib/site";
 
 export const HeroSection = () => {
   const { theme } = useTheme();
@@ -49,8 +50,9 @@ export const HeroSection = () => {
               className="w-5/6 md:w-1/4 font-bold"
             >
               <Link
-                href="https://github.com/nobruf/shadcn-landing-page.git"
+                href={SITE_REPOSITORY_URL}
                 target="_blank"
+                rel="noopener noreferrer"
               >
                 Github Repository
               </Link>
@@ -69,7 +71,7 @@ export const HeroSection = () => {
                 ? "/white.png"
                 : "/black.png"
             }
-            alt="dashboard"
+            alt="LumenRaise dashboard showing campaign progress and contributions"
             priority
           />
 

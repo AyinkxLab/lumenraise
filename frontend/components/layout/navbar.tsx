@@ -10,6 +10,7 @@ import {
   SheetTrigger,
 } from "../ui/sheet";
 import { Separator } from "../ui/separator";
+import { SITE_REPOSITORY_URL } from "@/lib/site";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -138,7 +139,7 @@ export const Navbar = () => {
               <div className="grid w-[600px] grid-cols-2 gap-5 p-4">
                 <Image
                   src="https://avatars.githubusercontent.com/u/75042455?v=4"
-                  alt="RadixLogo"
+                  alt=""
                   className="h-full w-full rounded-md object-cover"
                   width={600}
                   height={600}
@@ -180,8 +181,9 @@ export const Navbar = () => {
         <Button asChild size="sm" variant="ghost" aria-label="View on GitHub">
           <Link
             aria-label="View on GitHub"
-            href="https://github.com/nobruf/shadcn-landing-page.git"
+            href={SITE_REPOSITORY_URL}
             target="_blank"
+            rel="noopener noreferrer"
           >
             <Github className="size-5" />
           </Link>
