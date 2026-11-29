@@ -1,6 +1,19 @@
-import { Separator } from "@/components/ui/separator";
 import { HeartHandshake } from "lucide-react";
 import Link from "next/link";
+
+import { SITE_REPOSITORY_URL } from "@/lib/site";
+
+const LINK_CLASS_NAME = "opacity-60 hover:opacity-100";
+
+const EXTERNAL_LINKS = [
+  { label: "GitHub", href: SITE_REPOSITORY_URL },
+  { label: "Stellar Docs", href: "https://developers.stellar.org" },
+];
+
+const INTERNAL_LINKS = [
+  { label: "Home", href: "/" },
+  { label: "Dashboard", href: "/dashboard" },
+];
 
 export const FooterSection = () => {
   return (
@@ -8,7 +21,7 @@ export const FooterSection = () => {
       <div className="p-10 bg-card border border-secondary rounded-2xl">
         <div className="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-6 gap-x-12 gap-y-8">
           <div className="col-span-full xl:col-span-2">
-            <Link href="#" className="flex font-bold items-center">
+            <Link href="/" className="flex font-bold items-center">
               <HeartHandshake className="w-9 h-9 mr-2 bg-gradient-to-tr from-primary via-primary/70 to-primary rounded-lg border border-secondary" />
 
               <h3 className="text-2xl">Soullar</h3>
@@ -16,87 +29,30 @@ export const FooterSection = () => {
           </div>
 
           <div className="flex flex-col gap-2">
-            <h3 className="font-bold text-lg">Contact</h3>
-            <div>
-              <Link href="#" className="opacity-60 hover:opacity-100">
-                Github
-              </Link>
-            </div>
-
-            <div>
-              <Link href="#" className="opacity-60 hover:opacity-100">
-                Twitter
-              </Link>
-            </div>
-
-            <div>
-              <Link href="#" className="opacity-60 hover:opacity-100">
-                Instagram
-              </Link>
-            </div>
+            <h3 className="font-bold text-lg">Product</h3>
+            {INTERNAL_LINKS.map(({ label, href }) => (
+              <div key={href}>
+                <Link href={href} className={LINK_CLASS_NAME}>
+                  {label}
+                </Link>
+              </div>
+            ))}
           </div>
 
           <div className="flex flex-col gap-2">
-            <h3 className="font-bold text-lg">Platforms</h3>
-            <div>
-              <Link href="#" className="opacity-60 hover:opacity-100">
-                iOS
-              </Link>
-            </div>
-
-            <div>
-              <Link href="#" className="opacity-60 hover:opacity-100">
-                Android
-              </Link>
-            </div>
-
-            <div>
-              <Link href="#" className="opacity-60 hover:opacity-100">
-                Web
-              </Link>
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <h3 className="font-bold text-lg">Help</h3>
-            <div>
-              <Link href="#" className="opacity-60 hover:opacity-100">
-                Contact Us
-              </Link>
-            </div>
-
-            <div>
-              <Link href="#" className="opacity-60 hover:opacity-100">
-                FAQ
-              </Link>
-            </div>
-
-            <div>
-              <Link href="#" className="opacity-60 hover:opacity-100">
-                Feedback
-              </Link>
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <h3 className="font-bold text-lg">Socials</h3>
-            <div>
-              <Link href="#" className="opacity-60 hover:opacity-100">
-                Twitch
-              </Link>
-            </div>
-
-            <div>
-              <Link href="#" className="opacity-60 hover:opacity-100">
-                Discord
-              </Link>
-            </div>
-
-            <div>
-              <Link href="#" className="opacity-60 hover:opacity-100">
-                Dribbble
-              </Link>
-            </div>
+            <h3 className="font-bold text-lg">Resources</h3>
+            {EXTERNAL_LINKS.map(({ label, href }) => (
+              <div key={href}>
+                <Link
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={LINK_CLASS_NAME}
+                >
+                  {label}
+                </Link>
+              </div>
+            ))}
           </div>
         </div>
       </div>
