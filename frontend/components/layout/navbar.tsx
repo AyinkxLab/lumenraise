@@ -138,7 +138,7 @@ export const Navbar = () => {
               <div className="grid w-[600px] grid-cols-2 gap-5 p-4">
                 <Image
                   src="https://avatars.githubusercontent.com/u/75042455?v=4"
-                  alt="RadixLogo"
+                  alt=""
                   className="h-full w-full rounded-md object-cover"
                   width={600}
                   height={600}
@@ -182,6 +182,7 @@ export const Navbar = () => {
             aria-label="View on GitHub"
             href="https://github.com/nobruf/shadcn-landing-page.git"
             target="_blank"
+            rel="noopener noreferrer"
           >
             <Github className="size-5" />
           </Link>

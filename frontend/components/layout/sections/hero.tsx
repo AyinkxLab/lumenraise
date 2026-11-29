@@ -51,6 +51,7 @@ export const HeroSection = () => {
               <Link
                 href="https://github.com/nobruf/shadcn-landing-page.git"
                 target="_blank"
+                rel="noopener noreferrer"
               >
                 Github Repository
               </Link>
@@ -69,7 +70,7 @@ export const HeroSection = () => {
                 ? "/white.png"
                 : "/black.png"
             }
-            alt="dashboard"
+            alt="LumenRaise dashboard showing campaign progress and contributions"
             priority
           />
 

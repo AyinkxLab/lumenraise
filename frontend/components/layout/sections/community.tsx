@@ -31,7 +31,11 @@ export const CommunitySection = () => {
 
             <CardFooter>
               <Button asChild>
-                <a href="https://github.com/Ayinkx/lumenraise/issues" target="_blank">
+                <a
+                  href="https://github.com/Ayinkx/lumenraise/issues"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   Open an issue
                 </a>
               </Button>
