@@ -430,7 +430,11 @@ mod test {
         let contract_id = env.register_contract(None, CrowdfundingContract);
         let client = CrowdfundingContractClient::new(&env, &contract_id);
         env.mock_all_auths();
-        client.create_campaign(&Address::generate(&env), &String::from_str(&env, "Invalid zero goal"), &0i128);
+        client.create_campaign(
+            &Address::generate(&env),
+            &String::from_str(&env, "Invalid zero goal"),
+            &0i128,
+        );
     }
 
     #[test]
@@ -440,7 +444,11 @@ mod test {
         let contract_id = env.register_contract(None, CrowdfundingContract);
         let client = CrowdfundingContractClient::new(&env, &contract_id);
         env.mock_all_auths();
-        client.create_campaign(&Address::generate(&env), &String::from_str(&env, "Invalid negative goal"), &-1i128);
+        client.create_campaign(
+            &Address::generate(&env),
+            &String::from_str(&env, "Invalid negative goal"),
+            &-1i128,
+        );
     }
 
     #[test]
@@ -450,10 +458,13 @@ mod test {
         let contract_id = env.register_contract(None, CrowdfundingContract);
         let client = CrowdfundingContractClient::new(&env, &contract_id);
         env.mock_all_auths();
-        let campaign_id = client.create_campaign(&Address::generate(&env), &String::from_str(&env, "Overflow test"), &i128::MAX);
+        let campaign_id = client.create_campaign(
+            &Address::generate(&env),
+            &String::from_str(&env, "Overflow test"),
+            &i128::MAX,
+        );
         let contributor = Address::generate(&env);
         client.contribute(&contributor, &campaign_id, &i128::MAX);
         client.contribute(&contributor, &campaign_id, &1i128);
     }
-
 }
