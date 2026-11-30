@@ -95,6 +95,10 @@ impl CrowdfundingContract {
         // This prevents unauthorized campaign creation
         owner.require_auth();
 
+        if goal_amount <= 0 {
+            panic!("Campaign goal must be positive");
+        }
+
         // CAMPAIGN ID GENERATION: Get the next available unique ID
         let campaign_id = Self::get_next_campaign_id(&env);
 
@@ -123,9 +127,12 @@ impl CrowdfundingContract {
             .set(&DataKey::Campaigns, &campaigns);
 
         // COUNTER UPDATE: Increment the campaign ID counter for next campaign
+        let next_campaign_id = campaign_id
+            .checked_add(1)
+            .unwrap_or_else(|| panic!("Campaign ID overflow"));
         env.storage()
             .instance()
-            .set(&DataKey::NextCampaignId, &(campaign_id + 1));
+            .set(&DataKey::NextCampaignId, &next_campaign_id);
 
         // EVENT LOGGING: Record campaign creation for external monitoring
         log!(&env, "Campaign created with ID: {}", campaign_id);
@@ -172,7 +179,11 @@ impl CrowdfundingContract {
 
             if campaign.id == campaign_id {
                 // CONTRIBUTION UPDATE: Add new contribution to campaign total
-                campaign.current_amount_raised += amount;
+                let updated_total = campaign
+                    .current_amount_raised
+                    .checked_add(amount)
+                    .unwrap_or_else(|| panic!("Campaign contribution total overflow"));
+                campaign.current_amount_raised = updated_total;
                 campaigns.set(i, campaign.clone());
                 found = true;
 
@@ -411,5 +422,49 @@ mod test {
 
         // ASSERTION: Verify campaign count function
         assert_eq!(client.get_campaign_count(), 2);
+    }
+    #[test]
+    #[should_panic]
+    fn test_create_campaign_rejects_zero_goal() {
+        let env = Env::default();
+        let contract_id = env.register_contract(None, CrowdfundingContract);
+        let client = CrowdfundingContractClient::new(&env, &contract_id);
+        env.mock_all_auths();
+        client.create_campaign(
+            &Address::generate(&env),
+            &String::from_str(&env, "Invalid zero goal"),
+            &0i128,
+        );
+    }
+
+    #[test]
+    #[should_panic(expected = "Campaign goal must be positive")]
+    fn test_create_campaign_rejects_negative_goal() {
+        let env = Env::default();
+        let contract_id = env.register_contract(None, CrowdfundingContract);
+        let client = CrowdfundingContractClient::new(&env, &contract_id);
+        env.mock_all_auths();
+        client.create_campaign(
+            &Address::generate(&env),
+            &String::from_str(&env, "Invalid negative goal"),
+            &-1i128,
+        );
+    }
+
+    #[test]
+    #[should_panic]
+    fn test_contribution_total_overflow_fails() {
+        let env = Env::default();
+        let contract_id = env.register_contract(None, CrowdfundingContract);
+        let client = CrowdfundingContractClient::new(&env, &contract_id);
+        env.mock_all_auths();
+        let campaign_id = client.create_campaign(
+            &Address::generate(&env),
+            &String::from_str(&env, "Overflow test"),
+            &i128::MAX,
+        );
+        let contributor = Address::generate(&env);
+        client.contribute(&contributor, &campaign_id, &i128::MAX);
+        client.contribute(&contributor, &campaign_id, &1i128);
     }
 }
