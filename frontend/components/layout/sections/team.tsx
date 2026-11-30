@@ -32,7 +32,7 @@ export function TeamSection() {
       socialNetworks: [
         {
           name: "Github",
-          url: "https://github.com/Ayinkx",
+          url: "https://github.com/Stellar-Soroban",
         },
       ],
     },

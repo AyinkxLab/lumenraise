@@ -35,7 +35,7 @@ const formSchema = z.object({
   message: z.string(),
 });
 
-const ISSUE_NEW_URL = "https://github.com/AyinkxLab/lumenraise/issues/new";
+const ISSUE_NEW_URL = "https://github.com/Stellar-Soroban/lumenraise/issues/new";
 
 export const ContactSection = () => {
   const form = useForm<z.infer<typeof formSchema>>({
@@ -78,9 +78,9 @@ export const ContactSection = () => {
               <div className="font-bold mb-1">Issues and feature requests</div>
               <a
                 className="underline"
-                href="https://github.com/AyinkxLab/lumenraise/issues"
+                href="https://github.com/Stellar-Soroban/lumenraise/issues"
               >
-                github.com/AyinkxLab/lumenraise/issues
+                github.com/Stellar-Soroban/lumenraise/issues
               </a>
             </div>
 
@@ -88,9 +88,9 @@ export const ContactSection = () => {
               <div className="font-bold mb-1">Source code</div>
               <a
                 className="underline"
-                href="https://github.com/AyinkxLab/lumenraise"
+                href="https://github.com/Stellar-Soroban/lumenraise"
               >
-                github.com/AyinkxLab/lumenraise
+                github.com/Stellar-Soroban/lumenraise
               </a>
             </div>
           </div>
