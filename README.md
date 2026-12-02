@@ -93,6 +93,4 @@ difficulty. Open an issue before sending a large pull request.
 
 MIT. See [LICENSE](LICENSE).
 
-This project began as [xlm-crowdfunding](https://github.com/wiredium/xlm-crowdfunding) by the
-wiredwiredwired team (MIT). It has been renamed to LumenRaise, had the original branding, team
-section and links replaced, and gained a CI workflow.
+
